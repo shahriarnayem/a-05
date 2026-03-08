@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Issue Tracker - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen p-4">
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md text-center">
+        <img src="assets/github-logo.png" alt="GitHub Logo" class="w-12 mx-auto mb-4">
+        <h1 class="text-2xl font-bold text-gray-800">Sign In</h1>
+        <p class="text-gray-500 mb-8">Access the Lab Issues Dashboard</p>
+        
+        <div class="space-y-4">
+            <input type="text" id="username" placeholder="Username" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black outline-none">
+            <input type="password" id="password" placeholder="Password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black outline-none">
+            <button onclick="userLogin()" class="w-full bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition shadow-md">Sign In</button>
+        </div>
+        
+        <div class="mt-8 p-4 bg-gray-50 border border-dashed border-gray-300 rounded-lg text-sm text-left">
+            <p class="font-mono text-gray-600"><strong>Demo Credentials:</strong></p>
+            <p class="font-mono text-gray-500">User: admin</p>
+            <p class="font-mono text-gray-500">Pass: admin123</p>
+        </div>
+    </div>
+
+    <script>
+        function userLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if(user === 'admin' && pass === 'admin123') {
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Access Denied. Wrong username and password.');
+            }
+        }
+    </script>
+</body>
+</html>
