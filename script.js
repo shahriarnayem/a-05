@@ -15,7 +15,7 @@ function login() {
 const issueContainer = document.getElementById('issueContainer');
 const loader = document.getElementById('tabLoader');
 const issueCountText = document.getElementById('issueCount');
-const tabs = document.querySelectorAll('.tab-btn');
+const tabs = document.querySelectorAll('.tab-button');
 
 let allIssues = [];
 
@@ -27,7 +27,7 @@ function renderCards(issues) {
     issueContainer.innerHTML = issues.map(issue => {
         const isOpen = issue.status.toLowerCase() === 'open';
         const borderColor = isOpen ? 'border-green-500' : 'border-purple-500';
-        const statusIcon = isOpen ? 'assets/Open-Status.png' : 'assets/Closed.png';
+        const statusIcon = isOpen ? 'assets/open.png' : 'assets/closed.png';
         const labelBadges = (issue.labels || []).map(l => {
             let colors = "bg-orange-50 text-orange-600 border-orange-100";
             if (l.toLowerCase() === 'bug') colors = "bg-red-50 text-red-600 border-red-100";
@@ -40,7 +40,7 @@ function renderCards(issues) {
                     }).join('');
 
         return `
-            <div class="bg-white p-5 rounded-xl border-t-4 ${borderColor} shadow-sm hover:shadow-md transition cursor-pointer flex flex-col h-full" onclick="openModal('${issue.id}')">
+            <div class="bg-white p-5 rounded-xl border-t-4 ${borderColor} shadow-sm hover:shadow-md transition cursor-pointer flex flex-col h-full" onclick="openPopup('${issue.id}')">
                 <div class="flex justify-between items-start mb-4">
                     <img src="${statusIcon}" class="w-6 h-6" alt="${issue.status}">
                     
@@ -56,7 +56,7 @@ function renderCards(issues) {
                     ${labelBadges}
                 </div>
 
-                <div class="flex justify-between items-center pt-3 border-t border-gray-50 text-[10px] text-gray-400 mt-auto">
+                <div class="flex flex-col justify-between gap-2 pt-3 border-t border-gray-50 text-[12px] text-gray-400 mt-auto">
                     <span class="font-medium">By <b class="text-gray-600">${issue.author}</b></span>
                     <span class="font-medium">${new Date(issue.createdAt).toLocaleDateString()}</span>
                 </div>
@@ -79,17 +79,16 @@ async function fetchIssues() {
 
         applyFilter('all');
     } catch (err) {
-        console.error("Fetch Error:", err);
-        issueCountText.innerText = "Error loading data";
+        issueCountText.innerText = "Error loading Issues";
         
         if(loader) loader.classList.add('hidden');
     }
 }
 
-function handleSearch() {
+function applySearch() {
     const query = document.getElementById('searchInput').value.toLowerCase().trim();
     if (!query) {
-        const activeTab = document.querySelector('.tab-btn.bg-\\[\\#4F46E5\\]');
+        const activeTab = document.querySelector('.tab-button.bg-purple-700');
         const status = activeTab ? activeTab.dataset.status : 'all';
         applyFilter(status);
         return;
@@ -123,60 +122,57 @@ function applyFilter(statusType) {
 tabs.forEach(tab => {
     tab.addEventListener('click', (e) => {
         const clickedTab = e.currentTarget;
-        if (clickedTab.classList.contains('bg-[#4F46E5]')) return;
+        if (clickedTab.classList.contains('bg-purple-700')) return;
 
         tabs.forEach(t => {
-            t.classList.remove('bg-[#4F46E5]', 'text-white');
+            t.classList.remove('bg-purple-700', 'text-white');
             t.classList.add('bg-white', 'text-gray-500', 'border-gray-200');
         });
-        clickedTab.classList.add('bg-[#4F46E5]', 'text-white');
+        clickedTab.classList.add('bg-purple-700', 'text-white');
         clickedTab.classList.remove('bg-white', 'text-gray-500', 'border-gray-200');
         applyFilter(clickedTab.dataset.status);
     });
 });
 
-async function openModal(id) {
+async function openPopup(id) {
     const res = await fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`);
     const result = await res.json();
     const issue = Array.isArray(result) ? result[0] : (result.data || result);
 
     const labelsHtml = (issue.labels || []).map(l => 
-        `<span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-[10px] font-bold border"># ${l}</span>`
+        `<span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-[10px] font-bold border">${l}</span>`
     ).join(' ');
 
-    document.getElementById('modalBody').innerHTML = `
+    document.getElementById('popupBody').innerHTML = `
         <div class="mb-4">
-            <div class="flex items-center gap-2 mb-1">
-                <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">${issue.status}</span>
-                <span class="text-gray-400 text-[10px]">Opened by <b>${issue.author}</b> • ${new Date(issue.createdAt).toLocaleDateString()}</span>
-            </div>
-            <h2 class="text-xl font-bold text-gray-900">${issue.title}</h2>
+        <h2 class="text-xl font-bold text-gray-900">${issue.title}</h2>
+        <div class="flex items-center gap-2 my-4">
+            <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">${issue.status}</span>
+            <span class="text-gray-400 text-[10px]">Opened by <b>${issue.author}</b> • ${new Date(issue.createdAt).toLocaleDateString()}</span>
+        </div>
         </div>
 
-        <div class="mb-6">
-            <p class="text-[10px] font-bold text-gray-300 uppercase mb-2">Label</p>
-            <div class="flex gap-2">${labelsHtml}</div>
-        </div>
+        <div class="flex gap-2 my-4">${labelsHtml}</div>
 
         <div class="mb-8">
             <p class="text-sm text-gray-600 leading-relaxed">${issue.description}</p>
         </div>
 
-        <div class="flex gap-10 border-t pt-4">
+        <div class="flex gap-10 p-5 bg-purple-100 rounded-md">
             <div>
-                <p class="text-[9px] text-gray-300 uppercase font-bold">Assignee</p>
-                <p class="text-xs font-bold text-gray-800">${issue.author}</p>
+                <p class="text-[10px] text-gray-500 uppercase font-bold">Assignee</p>
+                <p class="text-[12px] font-bold text-gray-800">${issue.author}</p>
             </div>
             <div>
-                <p class="text-[9px] text-gray-300 uppercase font-bold">Priority</p>
-                <p class="text-xs font-bold text-red-500 uppercase">${issue.priority}</p>
+                <p class="text-[10px] text-gray-500 uppercase font-bold">Priority</p>
+                <p class="text-[12px] font-bold text-red-500 uppercase">${issue.priority}</p>
             </div>
         </div>`;
-    document.getElementById('modalOverlay').classList.remove('hidden');
+    document.getElementById('popupOverlay').classList.remove('hidden');
 }
 
-function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+function closePopup(){document.getElementById('popupOverlay').classList.add('hidden'); }
 
-document.getElementById('searchBtn').addEventListener('click', handleSearch);
+document.getElementById('searchButton').addEventListener('click', applySearch);
 
 fetchIssues();
