@@ -25,19 +25,17 @@
             </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto">
-            <button id="searchBtn" class="bg-[#1F2937] text-white px-6 py-1.5 rounded-md text-[14px] font-medium flex-1 sm:flex-none">Search</button>
-            <button class="bg-[#4F46E5] text-white px-4 py-1.5 rounded-md text-[14px] font-medium flex-1 sm:flex-none whitespace-nowrap">+ New Issue</button>
+            <button id="searchBtn" class="bg-[#1F2937] text-white cursor-pointer  px-6 py-1.5 rounded-md text-[14px] font-medium flex-1 sm:flex-none">Search</button>
         </div>
         </div>
     </header>
 
 <main class="max-w-[1200px] mx-auto mt-10">
-    <div class="">
-        
-        <div class="flex gap-5">
-            <button data-status="all" class="tab-btn bg-[#4F46E5] text-white px-6 py-1.5 rounded-lg text-xs font-bold shadow-sm">All</button>
-            <button data-status="open" class="tab-btn bg-white text-gray-500 border border-gray-200 px-6 py-1.5 rounded-lg text-xs font-bold hover:bg-gray-50">Open</button>
-            <button data-status="closed" class="tab-btn bg-white text-gray-500 border border-gray-200 px-6 py-1.5 rounded-lg text-xs font-bold hover:bg-gray-50">Closed</button>
+    <div class=""> 
+        <div class="flex bg-purple-100 p-5 rounded-lg gap-5">
+            <button data-status="all" class="tab-btn bg-purple-700 cursor-pointer text-white px-6 py-1.5 rounded-lg text-xs font-bold shadow-sm">All</button>
+            <button data-status="open" class="tab-btn bg-white cursor-pointer text-gray-500 border border-gray-200 px-6 py-1.5 rounded-lg text-xs font-bold hover:bg-gray-50">Open</button>
+            <button data-status="closed" class="tab-btn bg-white cursor-pointer text-gray-500 border border-gray-200 px-6 py-1.5 rounded-lg text-xs font-bold hover:bg-gray-50">Closed</button>
         </div>
 
         <div class="bg-purple-100 rounded-md flex justify-between p-5 items-center my-6">
@@ -50,7 +48,7 @@
                     <p class="text-xs text-gray-400 font-medium">Track and manage your project issues</p>
                 </div>
             </div>
-            <div class="flex gap-4 text-[11px] font-bold tracking-wide">
+            <div class="flex gap-4 text-sm font-bold tracking-wide">
                 <span class="flex items-center gap-1.5 text-gray-600"><span class="w-2.5 h-2.5 rounded-full bg-green-500"></span> OPEN</span>
                 <span class="flex items-center gap-1.5 text-gray-600"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> CLOSED</span>
             </div>
